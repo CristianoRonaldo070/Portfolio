@@ -5,22 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Akshit Pawar - Computer Engineering Student & Aspiring Game Developer. Portfolio showcasing projects, skills, and experience.">
-    <meta name="keywords" content="Akshit Pawar, Portfolio, Web Developer, Game Developer, Computer Engineering">
-    <title>My Portfolio</title>
+        content="Akshit Pawar - B.Tech IT Student & Aspiring Game Developer. Portfolio showcasing projects, skills, and experience.">
+    <meta name="keywords" content="Akshit Pawar, Portfolio, Web Developer, Game Developer, B.Tech IT, Computer Engineering">
+    <title>Akshit Pawar — Portfolio</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
 
-    <!-- ===================== LOADING SCREEN ===================== -->
+    <!-- ===================== LOADING CURTAIN ===================== -->
     <div id="loader">
         <div class="loader-content">
             <div class="loader-logo">
@@ -34,12 +34,46 @@
             <div class="loader-bar-track">
                 <div class="loader-bar-fill"></div>
             </div>
-            <p class="loader-tagline">Loading portfolio...</p>
+            <p class="loader-tagline">Initializing workspace...</p>
         </div>
     </div>
 
-    <!-- ===================== CURSOR GLOW ===================== -->
+    <!-- ===================== INTERACTIVE AMBIENT LAYERS ===================== -->
     <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ===================== SECTION DEPTH RAIL ===================== -->
+    <aside class="section-rail" aria-label="Section navigation">
+        <a href="#hero" class="rail-item active" data-section="hero">
+            <span class="rail-label">00 // Intro</span>
+            <span class="rail-dot"></span>
+        </a>
+        <a href="#about" class="rail-item" data-section="about">
+            <span class="rail-label">01 // About</span>
+            <span class="rail-dot"></span>
+        </a>
+        <a href="#skills" class="rail-item" data-section="skills">
+            <span class="rail-label">02 // Skills</span>
+            <span class="rail-dot"></span>
+        </a>
+        <a href="#projects" class="rail-item" data-section="projects">
+            <span class="rail-label">03 // Projects</span>
+            <span class="rail-dot"></span>
+        </a>
+        <a href="#experience" class="rail-item" data-section="experience">
+            <span class="rail-label">04 // Journey</span>
+            <span class="rail-dot"></span>
+        </a>
+        <a href="#achievements" class="rail-item" data-section="achievements">
+            <span class="rail-label">05 // Honors</span>
+            <span class="rail-dot"></span>
+        </a>
+        <a href="#contact" class="rail-item" data-section="contact">
+            <span class="rail-label">06 // Contact</span>
+            <span class="rail-dot"></span>
+        </a>
+    </aside>
 
     <!-- ===================== NAVBAR ===================== -->
     <nav id="navbar">
@@ -63,61 +97,102 @@
 
     <!-- ===================== HERO ===================== -->
     <section id="hero">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-particles" id="heroParticles"></div>
-        <div class="hero-content">
-            <p class="hero-greeting">Hello, I'm</p>
-            <h1 class="hero-name">Akshit <span class="highlight">Pawar</span></h1>
-            <div class="hero-typing-wrapper">
-                <span class="hero-typing" id="heroTyping"></span>
-                <span class="typing-cursor">|</span>
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-vignette"></div>
+
+        <div class="container hero-layout">
+            <div class="hero-content" id="heroContent">
+                <div class="hero-status-pill">
+                    <span class="status-dot"></span>
+                    <span>Pune, India &bull; B.Tech IT</span>
+                </div>
+                <p class="hero-greeting">Hello, I'm</p>
+                <h1 class="hero-name">Akshit <span class="highlight">Pawar</span></h1>
+                <div class="hero-typing-wrapper">
+                    <span class="typing-prefix">&gt;_</span>
+                    <span class="hero-typing" id="heroTyping"></span>
+                    <span class="typing-cursor">|</span>
+                </div>
+                <p class="hero-description">
+                    B.Tech IT student passionate about building digital experiences &amp; game development.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary magnetic">
+                        <span>View My Work</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline magnetic">
+                        <span>Let's Connect</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/CristianoRonaldo070" target="_blank" rel="noopener noreferrer"
+                        class="magnetic" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/akshit-pawar-a0b952286/" target="_blank" rel="noopener noreferrer"
+                        class="magnetic" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="mailto:akshitpawar1001@gmail.com" class="magnetic" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
             </div>
-            <p class="hero-description">
-                Computer Engineering student passionate about building digital experiences & game development.
-            </p>
-            <div class="hero-cta">
-                <a href="#projects" class="btn btn-primary">
-                    <span>View My Work</span>
-                    <i class="fas fa-arrow-right"></i>
-                </a>
-                <a href="#contact" class="btn btn-outline">
-                    <span>Let's Connect</span>
-                    <i class="fas fa-paper-plane"></i>
-                </a>
-            </div>
-            <div class="hero-socials">
-                <a href="https://github.com/CristianoRonaldo070" target="_blank" rel="noopener noreferrer"
-                    aria-label="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://linkedin.com/in/akshit-pawar-a0b952286/" target="_blank" rel="noopener noreferrer"
-                    aria-label="LinkedIn">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="mailto:akshitpawar1001@gmail.com" aria-label="Email">
-                    <i class="fas fa-envelope"></i>
-                </a>
+
+            <div class="hero-3d-stage" id="heroStage">
+                <div class="hero-3d-card" id="heroCard">
+                    <div class="hero-card-shine"></div>
+                    <div class="hero-card-top">
+                        <span class="card-chip">DEV // 3D.RIG</span>
+                        <span class="card-coords" id="mouseCoords">X: 000 &bull; Y: 000</span>
+                    </div>
+                    <div class="hero-orb-wrapper">
+                        <canvas id="heroOrbCanvas" width="320" height="320"></canvas>
+                    </div>
+                    <div class="hero-card-meta">
+                        <div class="meta-row">
+                            <span class="meta-key">DEGREE</span>
+                            <span class="meta-val">B.Tech Information Technology</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-key">INSTITUTE</span>
+                            <span class="meta-val">MES Mukunddas Lohia COE</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-key">FOCUS</span>
+                            <span class="meta-val">Web &bull; Game Dev &bull; Security</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+
         <a href="#about" class="scroll-indicator">
             <div class="scroll-mouse">
                 <div class="scroll-wheel"></div>
             </div>
-            <span>Scroll Down</span>
+            <span>Scroll to explore</span>
         </a>
     </section>
 
     <!-- ===================== ABOUT ===================== -->
     <section id="about" class="section">
         <div class="container">
-            <h2 class="section-title">About <span class="highlight">Me</span></h2>
-            <div class="section-line"></div>
+            <div class="section-header">
+                <span class="section-index">01 // PROFILE</span>
+                <h2 class="section-title">About <span class="highlight">Me</span></h2>
+                <div class="section-line"></div>
+            </div>
             <div class="about-grid">
                 <div class="about-text">
                     <p>
-                        I'm <strong>Akshit Manjit Pawar</strong>, a Computer Engineering diploma student at
-                        <strong>Zeal Polytechnic, Narhe, Pune</strong>. I'm passionate about creating meaningful
-                        digital experiences through web development and game design.
+                        I'm <strong>Akshit Manjit Pawar</strong>, a Computer Engineering diploma graduate from
+                        <strong>Zeal Polytechnic, Narhe, Pune</strong>, currently pursuing a
+                        <strong>B.Tech in Information Technology (IT)</strong> at
+                        <strong>MES Mukunddas Lohia College of Engineering</strong>. I'm passionate about creating
+                        meaningful digital experiences through web development and game design.
                     </p>
                     <p>
                         My goal is to secure an entry-level opportunity in a progressive organization where I can
@@ -131,25 +206,25 @@
                         well to new technologies and thrives in collaborative team environments.
                     </p>
                     <div class="about-stats">
-                        <div class="stat-card">
+                        <div class="stat-card interactive-card" data-tilt>
                             <span class="stat-number" data-target="14">0</span>
                             <span class="stat-label">Projects</span>
                         </div>
-                        <div class="stat-card">
+                        <div class="stat-card interactive-card" data-tilt>
                             <span class="stat-number" data-target="2">0</span>
                             <span class="stat-label">Internships</span>
                         </div>
-                        <div class="stat-card">
+                        <div class="stat-card interactive-card" data-tilt>
                             <span class="stat-number" data-target="7">0</span>
                             <span class="stat-label">Technologies</span>
                         </div>
-                        <div class="stat-card">
+                        <div class="stat-card interactive-card" data-tilt>
                             <span class="stat-number" data-target="4">0</span>
                             <span class="stat-label">Achievements</span>
                         </div>
                     </div>
                 </div>
-                <div class="about-details">
+                <div class="about-details interactive-card" data-tilt>
                     <h3 class="about-details-title">Quick Info</h3>
                     <div class="info-grid">
                         <div class="info-item">
@@ -170,7 +245,7 @@
                             <i class="fas fa-graduation-cap"></i>
                             <div>
                                 <span class="info-label">Education</span>
-                                <span class="info-value">Diploma in Computer Engg.</span>
+                                <span class="info-value">B.Tech IT (Pursuing) &bull; Diploma</span>
                             </div>
                         </div>
                         <div class="info-item">
@@ -200,23 +275,17 @@
         </div>
     </section>
 
-    <div class="section-scroll-indicator">
-        <a href="#skills">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll Down</span>
-        </a>
-    </div>
-
     <!-- ===================== SKILLS ===================== -->
     <section id="skills" class="section section-alt">
         <div class="container">
-            <h2 class="section-title">My <span class="highlight">Skills</span></h2>
-            <div class="section-line"></div>
+            <div class="section-header">
+                <span class="section-index">02 // ARSENAL</span>
+                <h2 class="section-title">My <span class="highlight">Skills</span></h2>
+                <div class="section-line"></div>
+            </div>
             <div class="skills-grid">
 
-                <div class="skill-category">
+                <div class="skill-category interactive-card" data-tilt>
                     <div class="skill-category-header">
                         <i class="fas fa-code"></i>
                         <h3>Programming Languages</h3>
@@ -229,7 +298,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category interactive-card" data-tilt>
                     <div class="skill-category-header">
                         <i class="fas fa-globe"></i>
                         <h3>Web Technologies</h3>
@@ -241,7 +310,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category interactive-card" data-tilt>
                     <div class="skill-category-header">
                         <i class="fas fa-database"></i>
                         <h3>Database</h3>
@@ -253,10 +322,10 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category interactive-card" data-tilt>
                     <div class="skill-category-header">
                         <i class="fas fa-tools"></i>
-                        <h3>Tools & Software</h3>
+                        <h3>Tools &amp; Software</h3>
                     </div>
                     <div class="skill-tags">
                         <span class="skill-tag" data-level="90">VS Code</span>
@@ -267,7 +336,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category interactive-card" data-tilt>
                     <div class="skill-category-header">
                         <i class="fas fa-desktop"></i>
                         <h3>Operating Systems</h3>
@@ -278,7 +347,7 @@
                     </div>
                 </div>
 
-                <div class="skill-category">
+                <div class="skill-category interactive-card" data-tilt>
                     <div class="skill-category-header">
                         <i class="fas fa-robot"></i>
                         <h3>AI Tools</h3>
@@ -295,23 +364,17 @@
         </div>
     </section>
 
-    <div class="section-scroll-indicator">
-        <a href="#projects">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll Down</span>
-        </a>
-    </div>
-
     <!-- ===================== PROJECTS ===================== -->
     <section id="projects" class="section">
         <div class="container">
-            <h2 class="section-title">My <span class="highlight">Projects</span></h2>
-            <div class="section-line"></div>
+            <div class="section-header">
+                <span class="section-index">03 // WORK</span>
+                <h2 class="section-title">My <span class="highlight">Projects</span></h2>
+                <div class="section-line"></div>
+            </div>
             <div class="projects-grid">
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-book"></i>
@@ -329,7 +392,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-wallet"></i>
@@ -348,7 +411,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-gamepad"></i>
@@ -368,7 +431,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-briefcase"></i>
@@ -388,7 +451,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-chart-line"></i>
@@ -412,7 +475,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-microphone"></i>
@@ -436,7 +499,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fab fa-python"></i>
@@ -461,7 +524,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-film"></i>
@@ -485,7 +548,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-shield-alt"></i>
@@ -509,7 +572,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-sticky-note"></i>
@@ -533,7 +596,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-terminal"></i>
@@ -557,7 +620,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-file-code"></i>
@@ -581,7 +644,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-ghost"></i>
@@ -605,7 +668,7 @@
                     </div>
                 </div>
 
-                <div class="project-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt>
                     <div class="project-card-glow"></div>
                     <div class="project-icon">
                         <i class="fas fa-user-shield"></i>
@@ -634,25 +697,34 @@
         </div>
     </section>
 
-    <div class="section-scroll-indicator">
-        <a href="#experience">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll Down</span>
-        </a>
-    </div>
-
     <!-- ===================== EXPERIENCE ===================== -->
     <section id="experience" class="section section-alt">
         <div class="container">
-            <h2 class="section-title">Experience & <span class="highlight">Education</span></h2>
-            <div class="section-line"></div>
-            <div class="timeline">
+            <div class="section-header">
+                <span class="section-index">04 // TIMELINE</span>
+                <h2 class="section-title">Experience &amp; <span class="highlight">Education</span></h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline" id="timeline">
+                <div class="timeline-progress" id="timelineProgress"></div>
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content interactive-card" data-tilt>
+                        <div class="timeline-badge education">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <span class="timeline-date">2026 — Present</span>
+                        <h3>B.Tech in Information Technology (IT)</h3>
+                        <h4>MES Mukunddas Lohia College of Engineering</h4>
+                        <p>Currently pursuing a Bachelor of Technology in Information Technology after completing
+                            my diploma in Computer Engineering.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content interactive-card" data-tilt>
                         <div class="timeline-badge education">
                             <i class="fas fa-graduation-cap"></i>
                         </div>
@@ -666,7 +738,7 @@
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content interactive-card" data-tilt>
                         <div class="timeline-badge education">
                             <i class="fas fa-school"></i>
                         </div>
@@ -679,7 +751,7 @@
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content interactive-card" data-tilt>
                         <div class="timeline-badge work">
                             <i class="fas fa-laptop-code"></i>
                         </div>
@@ -693,7 +765,7 @@
 
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
+                    <div class="timeline-content interactive-card" data-tilt>
                         <div class="timeline-badge work">
                             <i class="fas fa-code"></i>
                         </div>
@@ -709,23 +781,17 @@
         </div>
     </section>
 
-    <div class="section-scroll-indicator">
-        <a href="#achievements">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll Down</span>
-        </a>
-    </div>
-
     <!-- ===================== ACHIEVEMENTS ===================== -->
     <section id="achievements" class="section">
         <div class="container">
-            <h2 class="section-title">Achievements & <span class="highlight">Activities</span></h2>
-            <div class="section-line"></div>
+            <div class="section-header">
+                <span class="section-index">05 // HONORS</span>
+                <h2 class="section-title">Achievements &amp; <span class="highlight">Activities</span></h2>
+                <div class="section-line"></div>
+            </div>
             <div class="achievements-grid">
 
-                <div class="achievement-card">
+                <div class="achievement-card interactive-card" data-tilt>
                     <div class="achievement-icon">
                         <i class="fas fa-trophy"></i>
                     </div>
@@ -734,7 +800,7 @@
                     <span class="achievement-year">2024-25</span>
                 </div>
 
-                <div class="achievement-card">
+                <div class="achievement-card interactive-card" data-tilt>
                     <div class="achievement-icon">
                         <i class="fas fa-paint-brush"></i>
                     </div>
@@ -743,7 +809,7 @@
                     <span class="achievement-year">2026</span>
                 </div>
 
-                <div class="achievement-card">
+                <div class="achievement-card interactive-card" data-tilt>
                     <div class="achievement-icon">
                         <i class="fas fa-map-marked-alt"></i>
                     </div>
@@ -752,7 +818,7 @@
                     <span class="achievement-year">2025</span>
                 </div>
 
-                <div class="achievement-card">
+                <div class="achievement-card interactive-card" data-tilt>
                     <div class="achievement-icon">
                         <i class="fas fa-table-tennis-paddle-ball"></i>
                     </div>
@@ -765,26 +831,20 @@
         </div>
     </section>
 
-    <div class="section-scroll-indicator">
-        <a href="#contact">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll Down</span>
-        </a>
-    </div>
-
     <!-- ===================== CONTACT ===================== -->
     <section id="contact" class="section section-alt">
         <div class="container">
-            <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
-            <div class="section-line"></div>
+            <div class="section-header">
+                <span class="section-index">06 // CONNECT</span>
+                <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+                <div class="section-line"></div>
+            </div>
             <p class="section-subtitle">
                 Have a project in mind or want to collaborate? Feel free to reach out!
             </p>
             <div class="contact-grid">
                 <div class="contact-cards">
-                    <a href="mailto:akshitpawar1001@gmail.com" class="contact-card">
+                    <a href="mailto:akshitpawar1001@gmail.com" class="contact-card interactive-card">
                         <div class="contact-card-icon">
                             <i class="fas fa-envelope"></i>
                         </div>
@@ -793,7 +853,7 @@
                             <p>akshitpawar1001@gmail.com</p>
                         </div>
                     </a>
-                    <a href="tel:+919822520072" class="contact-card">
+                    <a href="tel:+919822520072" class="contact-card interactive-card">
                         <div class="contact-card-icon">
                             <i class="fas fa-phone"></i>
                         </div>
@@ -803,7 +863,7 @@
                         </div>
                     </a>
                     <a href="https://github.com/CristianoRonaldo070" target="_blank" rel="noopener noreferrer"
-                        class="contact-card">
+                        class="contact-card interactive-card">
                         <div class="contact-card-icon">
                             <i class="fab fa-github"></i>
                         </div>
@@ -813,7 +873,7 @@
                         </div>
                     </a>
                     <a href="https://linkedin.com/in/akshit-pawar-a0b952286/" target="_blank" rel="noopener noreferrer"
-                        class="contact-card">
+                        class="contact-card interactive-card">
                         <div class="contact-card-icon">
                             <i class="fab fa-linkedin-in"></i>
                         </div>
@@ -822,7 +882,7 @@
                             <p>Akshit Pawar</p>
                         </div>
                     </a>
-                    <div class="contact-card">
+                    <div class="contact-card contact-card-wide interactive-card">
                         <div class="contact-card-icon">
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
@@ -830,6 +890,20 @@
                             <h3>Location</h3>
                             <p>Kothrud, Pune — 411038</p>
                         </div>
+                    </div>
+                </div>
+
+                <div class="contact-globe-panel interactive-card" id="earthPanel">
+                    <div class="globe-hud-top">
+                        <span class="globe-tag"><span class="status-dot"></span> GLOBAL // UPLINK</span>
+                        <span class="globe-hint" id="globeStatus">DRAG TO ROTATE</span>
+                    </div>
+                    <div class="globe-canvas-wrap">
+                        <canvas id="earthCanvas"></canvas>
+                    </div>
+                    <div class="globe-hud-bottom">
+                        <span class="globe-origin">ORIGIN: PUNE, IN &bull; 18.52&deg;N, 73.85&deg;E</span>
+                        <span class="globe-links-count">8 ACTIVE ARCS</span>
                     </div>
                 </div>
             </div>
@@ -843,11 +917,11 @@
                 <a href="#hero" class="footer-logo">AP<span class="logo-dot">.</span></a>
                 <p>&copy; 2026 Akshit Pawar. All rights reserved.</p>
                 <div class="footer-socials">
-                    <a href="https://github.com/CristianoRonaldo070" target="_blank" rel="noopener noreferrer"><i
+                    <a href="https://github.com/CristianoRonaldo070" target="_blank" rel="noopener noreferrer" class="magnetic"><i
                             class="fab fa-github"></i></a>
                     <a href="https://linkedin.com/in/akshit-pawar-a0b952286/" target="_blank"
-                        rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="mailto:akshitpawar1001@gmail.com"><i class="fas fa-envelope"></i></a>
+                        rel="noopener noreferrer" class="magnetic"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="mailto:akshitpawar1001@gmail.com" class="magnetic"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </div>
