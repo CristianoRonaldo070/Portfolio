@@ -22,19 +22,34 @@
 
     <!-- ===================== LOADING CURTAIN ===================== -->
     <div id="loader">
+        <div class="loader-curtain loader-curtain-top"></div>
+        <div class="loader-curtain loader-curtain-bottom"></div>
+        <div class="loader-grid-bg"></div>
+        <div class="loader-ambient-glow"></div>
+
         <div class="loader-content">
-            <div class="loader-logo">
-                <span class="loader-letter" style="--i:0">A</span>
-                <span class="loader-letter" style="--i:1">K</span>
-                <span class="loader-letter" style="--i:2">S</span>
-                <span class="loader-letter" style="--i:3">H</span>
-                <span class="loader-letter" style="--i:4">I</span>
-                <span class="loader-letter" style="--i:5">T</span>
+            <div class="loader-orbit-stage">
+                <div class="loader-ring loader-ring-outer"></div>
+                <div class="loader-ring loader-ring-inner"></div>
+                <div class="loader-logo" aria-label="AKSHIT">
+                    <span class="loader-letter" data-char="A" style="--i:0">A</span>
+                    <span class="loader-letter" data-char="K" style="--i:1">K</span>
+                    <span class="loader-letter" data-char="S" style="--i:2">S</span>
+                    <span class="loader-letter" data-char="H" style="--i:3">H</span>
+                    <span class="loader-letter" data-char="I" style="--i:4">I</span>
+                    <span class="loader-letter" data-char="T" style="--i:5">T</span>
+                </div>
             </div>
-            <div class="loader-bar-track">
-                <div class="loader-bar-fill"></div>
+
+            <div class="loader-hud">
+                <div class="loader-meta">
+                    <span class="loader-tagline" id="loaderStatus">BOOTING 3D ENGINE...</span>
+                    <span class="loader-percent" id="loaderPercent">00%</span>
+                </div>
+                <div class="loader-bar-track">
+                    <div class="loader-bar-fill" id="loaderBarFill"></div>
+                </div>
             </div>
-            <p class="loader-tagline">Initializing workspace...</p>
         </div>
     </div>
 

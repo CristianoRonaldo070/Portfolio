@@ -17,6 +17,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ===================== LOADER ===================== */
     const loader = document.getElementById('loader');
+    const loaderPercent = document.getElementById('loaderPercent');
+    const loaderBarFill = document.getElementById('loaderBarFill');
+    const loaderStatus = document.getElementById('loaderStatus');
+    const loaderLetters = document.querySelectorAll('.loader-letter');
     document.body.style.overflow = 'hidden';
 
     const finishLoader = () => {
@@ -26,7 +30,52 @@ document.addEventListener('DOMContentLoaded', () => {
         handleScrollEffects();
     };
 
-    setTimeout(finishLoader, prefersReducedMotion ? 80 : 650);
+    if (prefersReducedMotion) {
+        if (loaderPercent) loaderPercent.textContent = '100%';
+        if (loaderBarFill) loaderBarFill.style.width = '100%';
+        setTimeout(finishLoader, 100);
+    } else {
+        const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%*';
+        const loaderDuration = 1250;
+        const startTime = performance.now();
+
+        const tickLoader = (now) => {
+            const elapsed = now - startTime;
+            const t = Math.min(1, elapsed / loaderDuration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const pct = Math.round(eased * 100);
+
+            if (loaderPercent) loaderPercent.textContent = `${String(pct).padStart(2, '0')}%`;
+            if (loaderBarFill) loaderBarFill.style.width = `${pct}%`;
+
+            if (loaderStatus) {
+                if (pct < 42) loaderStatus.textContent = 'BOOTING 3D ENGINE...';
+                else if (pct < 85) loaderStatus.textContent = 'LINKING GLOBE & RIG...';
+                else loaderStatus.textContent = 'SYSTEM READY';
+            }
+
+            loaderLetters.forEach((el, idx) => {
+                const targetChar = el.dataset.char || el.textContent;
+                const lockThreshold = 0.25 + idx * 0.1;
+                if (t >= lockThreshold) {
+                    el.textContent = targetChar;
+                } else if (t > idx * 0.04) {
+                    el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+                }
+            });
+
+            if (t < 1) {
+                requestAnimationFrame(tickLoader);
+            } else {
+                loaderLetters.forEach((el) => {
+                    el.textContent = el.dataset.char || el.textContent;
+                });
+                setTimeout(finishLoader, 140);
+            }
+        };
+
+        requestAnimationFrame(tickLoader);
+    }
 
     /* ===================== MOUSE TRACKING & CURSOR HUD ===================== */
     const cursorGlow = document.getElementById('cursorGlow');
@@ -217,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeEffect, speed);
     }
 
-    setTimeout(typeEffect, prefersReducedMotion ? 100 : 750);
+    setTimeout(typeEffect, prefersReducedMotion ? 100 : 1450);
 
     /* ===================== 3D BACKGROUND PARTICLE FIELD ===================== */
     const heroCanvas = document.getElementById('heroCanvas');
