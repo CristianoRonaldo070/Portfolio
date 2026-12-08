@@ -36,30 +36,36 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(finishLoader, 100);
     } else {
         const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%*';
-        const loaderDuration = 1250;
+        const loaderDuration = 2200;
         const startTime = performance.now();
+        let lastScramble = 0;
 
         const tickLoader = (now) => {
             const elapsed = now - startTime;
             const t = Math.min(1, elapsed / loaderDuration);
-            const eased = 1 - Math.pow(1 - t, 3);
+            const eased = t < 0.5
+                ? 2 * t * t
+                : 1 - Math.pow(-2 * t + 2, 2) / 2;
             const pct = Math.round(eased * 100);
 
             if (loaderPercent) loaderPercent.textContent = `${String(pct).padStart(2, '0')}%`;
             if (loaderBarFill) loaderBarFill.style.width = `${pct}%`;
 
             if (loaderStatus) {
-                if (pct < 42) loaderStatus.textContent = 'BOOTING 3D ENGINE...';
-                else if (pct < 85) loaderStatus.textContent = 'LINKING GLOBE & RIG...';
+                if (pct < 38) loaderStatus.textContent = 'BOOTING 3D ENGINE...';
+                else if (pct < 82) loaderStatus.textContent = 'LINKING GLOBE & RIG...';
                 else loaderStatus.textContent = 'SYSTEM READY';
             }
 
+            const shouldScramble = now - lastScramble >= 55;
+            if (shouldScramble) lastScramble = now;
+
             loaderLetters.forEach((el, idx) => {
                 const targetChar = el.dataset.char || el.textContent;
-                const lockThreshold = 0.25 + idx * 0.1;
+                const lockThreshold = 0.30 + idx * 0.1;
                 if (t >= lockThreshold) {
                     el.textContent = targetChar;
-                } else if (t > idx * 0.04) {
+                } else if (shouldScramble && t > idx * 0.05) {
                     el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
                 }
             });
@@ -70,7 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 loaderLetters.forEach((el) => {
                     el.textContent = el.dataset.char || el.textContent;
                 });
-                setTimeout(finishLoader, 140);
+                if (loaderPercent) loaderPercent.textContent = '100%';
+                if (loaderBarFill) loaderBarFill.style.width = '100%';
+                if (loaderStatus) loaderStatus.textContent = 'SYSTEM READY';
+                setTimeout(finishLoader, 350);
             }
         };
 
@@ -266,7 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(typeEffect, speed);
     }
 
-    setTimeout(typeEffect, prefersReducedMotion ? 100 : 1450);
+    setTimeout(typeEffect, prefersReducedMotion ? 100 : 2700);
 
     /* ===================== 3D BACKGROUND PARTICLE FIELD ===================== */
     const heroCanvas = document.getElementById('heroCanvas');

@@ -200,34 +200,34 @@ img {
 }
 
 .loader-ring-outer {
-    width: 240px;
-    height: 240px;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-top-color: var(--accent);
-    border-right-color: rgba(45, 212, 191, 0.65);
-    box-shadow: 0 0 26px rgba(56, 189, 248, 0.14);
-    animation: orbitOuter 2.4s linear infinite;
+    width: 245px;
+    height: 245px;
+    border: 1.5px solid rgba(56, 189, 248, 0.34);
+    border-top-color: var(--accent-light);
+    border-right-color: rgba(45, 212, 191, 0.8);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.22);
+    animation: orbitOuter 2.1s linear infinite;
 }
 
 .loader-ring-outer::after {
     content: '';
     position: absolute;
-    top: -4px;
+    top: -4.5px;
     left: 50%;
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--accent-light);
-    box-shadow: 0 0 12px var(--accent), 0 0 22px var(--accent);
+    background: #ffffff;
+    box-shadow: 0 0 12px var(--accent), 0 0 24px var(--accent);
     transform: translateX(-50%);
 }
 
 .loader-ring-inner {
-    width: 175px;
-    height: 175px;
-    border: 1px dashed rgba(45, 212, 191, 0.38);
+    width: 178px;
+    height: 178px;
+    border: 1.5px dashed rgba(45, 212, 191, 0.45);
     border-bottom-color: var(--accent-2);
-    animation: orbitInner 3s linear infinite;
+    animation: orbitInner 2.7s linear infinite;
 }
 
 @keyframes orbitOuter {
@@ -258,8 +258,8 @@ img {
     opacity: 0;
     filter: blur(8px);
     transform: perspective(600px) rotateX(65deg) translateY(20px) scale(0.85);
-    animation: letterReveal 0.45s var(--ease-out) forwards;
-    animation-delay: calc(var(--i) * 0.06s);
+    animation: letterReveal 0.65s var(--ease-out) forwards;
+    animation-delay: calc(var(--i) * 0.09s);
 }
 
 .loader-letter:last-child {
