@@ -705,7 +705,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Fibonacci sphere lattice for crisp, even globe dot distribution
         const globeDots = [];
-        const totalSamples = 1400;
+        const totalSamples = 2400;
         const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
         for (let i = 0; i < totalSamples; i++) {
@@ -729,10 +729,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetHubs = [
             { name: 'San Francisco', lat: 37.77, lon: -122.42, speed: 0.0055, offset: 0.1 },
             { name: 'New York', lat: 40.71, lon: -74.01, speed: 0.0062, offset: 0.45 },
+            { name: 'Toronto', lat: 43.65, lon: -79.38, speed: 0.0057, offset: 0.68 },
+            { name: 'Sao Paulo', lat: -23.55, lon: -46.63, speed: 0.0052, offset: 0.22 },
             { name: 'London', lat: 51.51, lon: -0.13, speed: 0.0068, offset: 0.25 },
             { name: 'Berlin', lat: 52.52, lon: 13.40, speed: 0.0060, offset: 0.72 },
+            { name: 'Cape Town', lat: -33.92, lon: 18.42, speed: 0.0059, offset: 0.90 },
             { name: 'Dubai', lat: 25.20, lon: 55.27, speed: 0.0085, offset: 0.55 },
             { name: 'Singapore', lat: 1.35, lon: 103.82, speed: 0.0076, offset: 0.15 },
+            { name: 'Seoul', lat: 37.57, lon: 126.98, speed: 0.0066, offset: 0.48 },
             { name: 'Tokyo', lat: 35.68, lon: 139.69, speed: 0.0064, offset: 0.85 },
             { name: 'Sydney', lat: -33.87, lon: 151.21, speed: 0.0058, offset: 0.35 }
         ];
