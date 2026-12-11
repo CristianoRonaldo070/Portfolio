@@ -1216,7 +1216,29 @@ img {
     border-radius: var(--radius-sm);
     transition: var(--transition);
     cursor: default;
-    overflow: hidden;
+    overflow: visible;
+}
+
+.skill-tag::before {
+    content: attr(data-level) '%';
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    background: rgba(10, 12, 18, 0.95);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 5px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+    z-index: 5;
 }
 
 .skill-tag::after {
@@ -1226,7 +1248,9 @@ img {
     bottom: 0;
     height: 2px;
     width: calc(var(--level, 0) * 1%);
+    max-width: 100%;
     background: var(--accent-gradient);
+    border-radius: 0 0 0 var(--radius-sm);
     transition: width 0.9s var(--ease-out);
 }
 
@@ -1235,6 +1259,11 @@ img {
     background: rgba(56, 189, 248, 0.1);
     color: var(--accent-light);
     transform: translateY(-2px);
+}
+
+.skill-tag:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 /* ===================== PROJECTS ===================== */
