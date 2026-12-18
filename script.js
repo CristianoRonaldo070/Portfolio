@@ -646,6 +646,37 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     }
 
+    /* ===================== PROJECT FILTER TABS ===================== */
+    const projectTabs = document.querySelectorAll('.project-tab');
+    const projectCards = document.querySelectorAll('.project-card[data-category]');
+
+    if (projectTabs.length && projectCards.length) {
+        projectTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const filter = tab.getAttribute('data-filter') || 'all';
+
+                projectTabs.forEach((t) => {
+                    const isActive = t === tab;
+                    t.classList.toggle('active', isActive);
+                    t.setAttribute('aria-selected', String(isActive));
+                });
+
+                projectCards.forEach((card) => {
+                    const category = card.getAttribute('data-category');
+                    const match = filter === 'all' || category === filter;
+                    card.classList.toggle('is-hidden', !match);
+
+                    if (match) {
+                        card.style.transitionDelay = '0s';
+                        card.classList.add('active', 'tilt-ready');
+                    }
+                });
+
+                handleScrollEffects();
+            });
+        });
+    }
+
     /* ===================== INTERACTIVE 3D EARTH GLOBE ===================== */
     const earthCanvas = document.getElementById('earthCanvas');
     const globeStatus = document.getElementById('globeStatus');

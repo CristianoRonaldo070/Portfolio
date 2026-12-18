@@ -387,12 +387,31 @@
                 <h2 class="section-title">My <span class="highlight">Projects</span></h2>
                 <div class="section-line"></div>
             </div>
+            <div class="project-tabs" role="tablist" aria-label="Filter projects by build type">
+                <button type="button" class="project-tab active" data-filter="all" role="tab" aria-selected="true">
+                    <span>All Projects</span>
+                    <span class="tab-count">16</span>
+                </button>
+                <button type="button" class="project-tab" data-filter="self" role="tab" aria-selected="false">
+                    <i class="fas fa-user-check"></i>
+                    <span>Built by Me</span>
+                    <span class="tab-count">4</span>
+                </button>
+                <button type="button" class="project-tab" data-filter="ai" role="tab" aria-selected="false">
+                    <i class="fas fa-wand-magic-sparkles"></i>
+                    <span>Built with AI</span>
+                    <span class="tab-count">12</span>
+                </button>
+            </div>
             <div class="projects-grid">
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="self">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-book"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <span class="project-origin project-origin-self">Built by Me</span>
                     </div>
                     <div class="project-number">01</div>
                     <h3>Library Management System</h3>
@@ -407,10 +426,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="self">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-wallet"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <span class="project-origin project-origin-self">Built by Me</span>
                     </div>
                     <div class="project-number">02</div>
                     <h3>CashChrono</h3>
@@ -426,10 +448,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="self">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-gamepad"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <span class="project-origin project-origin-self">Built by Me</span>
                     </div>
                     <div class="project-number">03</div>
                     <h3>SwordFall: An RPG Game</h3>
@@ -446,10 +471,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="self">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-briefcase"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <span class="project-origin project-origin-self">Built by Me</span>
                     </div>
                     <div class="project-number">04</div>
                     <h3>Webnario</h3>
@@ -466,10 +494,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-chart-line"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">05</div>
                     <h3>Invest Smart</h3>
@@ -490,10 +521,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-microphone"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-microphone"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">06</div>
                     <h3>Jarvis</h3>
@@ -514,10 +548,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fab fa-python"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">07</div>
                     <h3>PyNux</h3>
@@ -539,10 +576,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-film"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">08</div>
                     <h3>CloneFix</h3>
@@ -563,10 +603,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-shield-alt"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">09</div>
                     <h3>Shravyn App</h3>
@@ -587,10 +630,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-sticky-note"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">10</div>
                     <h3>NexNote</h3>
@@ -611,10 +657,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-terminal"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">11</div>
                     <h3>Nexploit</h3>
@@ -635,10 +684,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-file-code"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-file-code"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">12</div>
                     <h3>NexFolio</h3>
@@ -659,10 +711,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-ghost"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-ghost"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">13</div>
                     <h3>Cursed Clash — JJK RPG</h3>
@@ -683,10 +738,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-user-shield"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">14</div>
                     <h3>SENTINEL — Security Intelligence Platform</h3>
@@ -708,10 +766,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-code"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">15</div>
                     <h3>CODEARENA</h3>
@@ -733,10 +794,13 @@
                     </div>
                 </div>
 
-                <div class="project-card interactive-card" data-tilt>
+                <div class="project-card interactive-card" data-tilt data-category="ai">
                     <div class="project-card-glow"></div>
-                    <div class="project-icon">
-                        <i class="fas fa-shield-halved"></i>
+                    <div class="project-card-top">
+                        <div class="project-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <span class="project-origin project-origin-ai"><i class="fas fa-wand-magic-sparkles"></i> Built with AI</span>
                     </div>
                     <div class="project-number">16</div>
                     <h3>CodeSentry</h3>

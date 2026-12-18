@@ -1267,6 +1267,63 @@ img {
 }
 
 /* ===================== PROJECTS ===================== */
+.project-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.project-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: var(--radius-xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.project-tab i {
+    font-size: 0.78rem;
+    color: var(--accent-light);
+}
+
+.tab-count {
+    padding: 2px 8px;
+    border-radius: var(--radius-xl);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+
+.project-tab:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+.project-tab.active {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--text-primary);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.14);
+}
+
+.project-tab.active .tab-count {
+    background: var(--accent);
+    color: #041018;
+    font-weight: 700;
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -1281,6 +1338,10 @@ img {
     cursor: default;
     display: flex;
     flex-direction: column;
+}
+
+.project-card.is-hidden {
+    display: none;
 }
 
 .project-card-glow {
@@ -1303,6 +1364,14 @@ img {
     transform: scale(1.35);
 }
 
+.project-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    transform: translateZ(24px);
+}
+
 .project-icon {
     width: 48px;
     height: 48px;
@@ -1314,9 +1383,32 @@ img {
     align-items: center;
     justify-content: center;
     font-size: 1.2rem;
-    margin-bottom: 18px;
-    transform: translateZ(24px);
     transition: var(--transition);
+}
+
+.project-origin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.project-origin-self {
+    color: var(--accent-2);
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+}
+
+.project-origin-ai {
+    color: var(--accent-light);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.25);
 }
 
 .project-card:hover .project-icon {
