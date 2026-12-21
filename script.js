@@ -186,6 +186,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const timeline = document.getElementById('timeline');
     const timelineProgress = document.getElementById('timelineProgress');
     const timelineItems = document.querySelectorAll('.timeline-item');
+    const backToTop = document.getElementById('backToTop');
+
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        });
+    }
 
     function handleScrollEffects() {
         const scrollTop = window.scrollY;
@@ -193,6 +200,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
 
         navbar.classList.toggle('scrolled', scrollTop > 40);
+        if (backToTop) {
+            backToTop.classList.toggle('visible', scrollTop > 450);
+        }
         if (scrollProgress) {
             scrollProgress.style.transform = `scaleX(${progress})`;
         }
